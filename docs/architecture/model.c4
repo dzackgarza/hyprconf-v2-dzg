@@ -1,0 +1,929 @@
+// Generated documentation of the inspected source revision; edit this standard LikeC4 model as source.
+specification {
+  element repository
+  element application
+  element library
+  element subsystem
+  element datastore
+  element externalProcess
+  element externalService
+  element actor
+  tag owned
+  tag upstream
+  tag external
+  tag generated
+  tag build
+  tag test
+  tag legacy
+  relationship calls
+  relationship delegates
+  relationship reads
+  relationship writes
+  relationship spawns
+  relationship configures
+}
+
+model {
+  project = repository "Hyprconf personal desktop configuration" {
+    #owned
+    description "A maintained fork of the shell-ninja Hyprconf configuration distribution: shell installation and desktop integration scripts, Hyprland policies, application configurations and editor plugin wiring. No compositor, authentication service, package manager or editor plugin implementation is owned here."
+    metadata {
+      sourceRevision "03f8c1626b0bbf39b6bd548a17c7d88be266ff93"
+      inspectedDate "2026-12-11"
+      sourcePaths ["hyprconf-v2.sh", "config/hypr/hyprland.conf", "config/hypr/confs/windowrules.conf"]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/hyprconf-v2.sh "Source: hyprconf-v2.sh"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/hyprland.conf "Source: config/hypr/hyprland.conf"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/confs/windowrules.conf "Source: config/hypr/confs/windowrules.conf"
+    install = subsystem "Installation and removal" {
+      #upstream
+      description "Installs Gum and GNU Parallel with the detected package manager, archives earlier backups, moves existing configuration into a user backup, copies the distribution, provisions fonts/session descriptors, chooses initial theme and layout links, and offers a separate backup-and-remove flow. The updater clones shell-ninja/hyprconf-v2 into a cache and invokes that upstream installer."
+      technology "Bash, cp/mv/tar, Git, package-manager CLI"
+      metadata {
+        sourcePaths ["hyprconf-v2.sh", "config/hypr/scripts/hyprconf-v2.sh", "config/hypr/scripts/uninstall.sh", "extras/hyprland.desktop"]
+      }
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/hyprconf-v2.sh "Source: hyprconf-v2.sh"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/hyprconf-v2.sh "Source: config/hypr/scripts/hyprconf-v2.sh"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/uninstall.sh "Source: config/hypr/scripts/uninstall.sh"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/extras/hyprland.desktop "Source: extras/hyprland.desktop"
+    }
+    session = subsystem "Compositor session and policy" {
+      #upstream
+      description "Hyprland entrypoint sources eight active configuration fragments for settings, decoration, startup, rules, keys, environment, monitors and animation. This repository configures the external compositor and coordinates its session processes."
+      technology "Hyprland configuration"
+      metadata {
+        sourcePaths ["config/hypr/hyprland.conf", "config/hypr/confs/settings.conf", "config/hypr/confs/env.conf"]
+      }
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/hyprland.conf "Source: config/hypr/hyprland.conf"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/confs/settings.conf "Source: config/hypr/confs/settings.conf"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/confs/env.conf "Source: config/hypr/confs/env.conf"
+      focus = subsystem "Window placement and focus policy" {
+        #owned
+        description "Window rules load app tags and shared presentation variables, then set floating/centering/sizing/opacity policies. Current local rules silently place the main Kitty terminal on workspace 1, browsers on 2, IDEs and OBS on 3, and apply noinitialfocus to all classes."
+        technology "Hyprland window rules"
+        metadata {
+          sourcePaths ["config/hypr/confs/windowrules.conf", "config/hypr/confs/tags.conf", "config/hypr/confs/configs.conf"]
+        }
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/confs/windowrules.conf "Source: config/hypr/confs/windowrules.conf"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/confs/tags.conf "Source: config/hypr/confs/tags.conf"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/confs/configs.conf "Source: config/hypr/confs/configs.conf"
+      }
+      keys = subsystem "Key and scratchpad command routing" {
+        #upstream
+        description "Key bindings dispatch compositor navigation and launch local scripts or external applications. Pyprland enables scratchpads and magnify and declares a Kitty drop-down terminal. The shortcut reference file is displayed by a Rofi helper."
+        technology "Hyprland dispatch, Pyprland TOML, Bash"
+        metadata {
+          sourcePaths ["config/hypr/confs/keybinds.conf", "config/hypr/pyprland.toml", "config/hypr/scripts/keybinds.sh", "config/hypr/.keybinds"]
+        }
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/confs/keybinds.conf "Source: config/hypr/confs/keybinds.conf"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/pyprland.toml "Source: config/hypr/pyprland.toml"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/keybinds.sh "Source: config/hypr/scripts/keybinds.sh"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/.keybinds "Source: config/hypr/.keybinds"
+      }
+      startup = subsystem "Session startup and refresh" {
+        #upstream
+        description "Startup restores the cached wallpaper or asks the wallpaper selector, initializes notifications and derived images, starts the memory monitor, reloads Hyprland and establishes a default browser. The sourced startup fragment launches Waybar, Hypridle, Hyprsunset, the polkit helper, clipboard watchers and Pyprland. Refresh restarts notification/bar processes and reloads the compositor."
+        technology "exec-once and shell processes"
+        metadata {
+          sourcePaths ["config/hypr/confs/startup.conf", "config/hypr/scripts/startup.sh", "config/hypr/scripts/Refresh.sh"]
+        }
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/confs/startup.conf "Source: config/hypr/confs/startup.conf"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/startup.sh "Source: config/hypr/scripts/startup.sh"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/Refresh.sh "Source: config/hypr/scripts/Refresh.sh"
+      }
+    }
+    security = subsystem "Idle locking, session power and authorization adapters" {
+      #upstream
+      description "Configures Hypridle timeouts and Hyprlock layouts; the polkit launcher selects the first available external agent. Confirmation-based power menus and direct power actions are separate entrypoints. KDE wallet configuration explicitly disables the wallet and its secrets API."
+      technology "Hypridle/Hyprlock, loginctl/systemctl, polkit"
+      metadata {
+        sourcePaths ["config/hypr/hypridle.conf", "config/hypr/scripts/hyprlock.sh", "config/hypr/scripts/polkit.sh", "config/hypr/scripts/powermenu.sh", "config/hypr/scripts/power.sh", "config/kwalletrc"]
+      }
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/hypridle.conf "Source: config/hypr/hypridle.conf"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/hyprlock.sh "Source: config/hypr/scripts/hyprlock.sh"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/polkit.sh "Source: config/hypr/scripts/polkit.sh"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/powermenu.sh "Source: config/hypr/scripts/powermenu.sh"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/power.sh "Source: config/hypr/scripts/power.sh"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/kwalletrc "Source: config/kwalletrc"
+    }
+    greeter = subsystem "Login-screen and avatar integration" {
+      #upstream
+      description "The SDDM theme helper edits a system-installed SilentSDDM theme after backups and copies the selected wallpaper. Avatar helpers validate a username, crop/resize an image and install its face icon; a separate helper creates a small user image for the desktop."
+      technology "sudo, ImageMagick and SDDM files"
+      metadata {
+        sourcePaths ["config/hypr/scripts/sddm_theme.sh", "config/hypr/scripts/sddm_avatar.sh", "config/hypr/scripts/add_user.sh"]
+      }
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/sddm_theme.sh "Source: config/hypr/scripts/sddm_theme.sh"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/sddm_avatar.sh "Source: config/hypr/scripts/sddm_avatar.sh"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/add_user.sh "Source: config/hypr/scripts/add_user.sh"
+    }
+    appearance = subsystem "Desktop appearance coordination" {
+      #upstream
+      description "Bash selectors coordinate theme names, wallpaper selection, Hyprland decoration, Rofi, Kitty, Waybar, SwayNC, Dunst, Kvantum and editor theme settings. The tracked palettes and widget styling are declarative application inputs."
+      technology "Bash, symlinks, sed/crudini"
+      metadata {
+        sourcePaths ["config/hypr/scripts/theme_select.sh", "config/hypr/scripts/settings.sh"]
+      }
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/theme_select.sh "Source: config/hypr/scripts/theme_select.sh"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/settings.sh "Source: config/hypr/scripts/settings.sh"
+      themes = subsystem "Theme propagation and numeric settings" {
+        #upstream
+        description "Persists the selected theme, changes application theme symlinks, signals Kitty, edits Dunst colors and available VS Code settings, selects Kvantum, then refreshes desktop processes. The Gum settings menu edits compositor dimensions/opacity and notification/Rofi presentation values."
+        technology "Application configuration and reload signals"
+        metadata {
+          sourcePaths ["config/hypr/scripts/theme_select.sh", "config/hypr/scripts/settings.sh", "config/hypr/confs/decoration.conf", "config/hypr/confs/themes/Catppuccin.conf", "config/Kvantum/kvantum.kvconfig", "config/gtk-3.0/settings.ini", "config/qt6ct/qt6ct.conf"]
+        }
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/theme_select.sh "Source: config/hypr/scripts/theme_select.sh"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/settings.sh "Source: config/hypr/scripts/settings.sh"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/confs/decoration.conf "Source: config/hypr/confs/decoration.conf"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/confs/themes/Catppuccin.conf "Source: config/hypr/confs/themes/Catppuccin.conf"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/Kvantum/kvantum.kvconfig "Source: config/Kvantum/kvantum.kvconfig"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/gtk-3.0/settings.ini "Source: config/gtk-3.0/settings.ini"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/qt6ct/qt6ct.conf "Source: config/qt6ct/qt6ct.conf"
+      }
+      wallpaper = subsystem "Wallpaper selection and image cache" {
+        #upstream
+        description "Random and Rofi wallpaper selection use the selected theme directory and swww. Normal selection stores the current-wallpaper link and name; wallcache creates scaled, blurred and thumbnail variants. The engine selector stores an engine choice and starts/kills daemons, but Wallpaper.sh itself always invokes swww."
+        technology "swww, ImageMagick, filesystem cache"
+        metadata {
+          sourcePaths ["config/hypr/scripts/Wallpaper.sh", "config/hypr/scripts/WallpaperSelect.sh", "config/hypr/scripts/change_wallpaper_engine.sh", "config/hypr/scripts/wallcache.sh"]
+        }
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/Wallpaper.sh "Source: config/hypr/scripts/Wallpaper.sh"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/WallpaperSelect.sh "Source: config/hypr/scripts/WallpaperSelect.sh"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/change_wallpaper_engine.sh "Source: config/hypr/scripts/change_wallpaper_engine.sh"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/wallcache.sh "Source: config/hypr/scripts/wallcache.sh"
+      }
+      launcherStyle = subsystem "Rofi and power-menu presentation selection" {
+        #upstream
+        description "Rofi theme selection derives screen-scaled preview sizing and changes the launcher style variable. A separate power-menu selector edits the power menu layout choice. Rasi files define launchers, dialogs, clipboard, screenshots, wallpaper, theme and key-reference presentation."
+        technology "Rofi Rasi and Bash"
+        metadata {
+          sourcePaths ["config/hypr/scripts/rofi_theme.sh", "config/hypr/scripts/powermenu_theme_select.sh", "config/rofi/menu/style-1.rasi", "config/rofi/rofi-vars.rasi"]
+        }
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/rofi_theme.sh "Source: config/hypr/scripts/rofi_theme.sh"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/powermenu_theme_select.sh "Source: config/hypr/scripts/powermenu_theme_select.sh"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/rofi/menu/style-1.rasi "Source: config/rofi/menu/style-1.rasi"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/rofi/rofi-vars.rasi "Source: config/rofi/rofi-vars.rasi"
+      }
+    }
+    bar = subsystem "Waybar layout and module wiring" {
+      #upstream
+      description "Six layouts include shared native/custom module declarations and CSS. Layout selection changes the active config/style links, adjusts related Rofi placement and layer blur, then restarts Waybar. Reload/toggle is a separate helper."
+      technology "Waybar JSONC, CSS and Bash"
+      metadata {
+        sourcePaths ["config/hypr/scripts/waybar-layout.sh", "config/hypr/scripts/waybar-reload.sh", "config/waybar/configs/full-top", "config/waybar/modules/modules-main.jsonc", "config/waybar/modules/modules-custom.jsonc", "config/waybar/modules/modules-groups.jsonc"]
+      }
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/waybar-layout.sh "Source: config/hypr/scripts/waybar-layout.sh"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/waybar-reload.sh "Source: config/hypr/scripts/waybar-reload.sh"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/waybar/configs/full-top "Source: config/waybar/configs/full-top"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/waybar/modules/modules-main.jsonc "Source: config/waybar/modules/modules-main.jsonc"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/waybar/modules/modules-custom.jsonc "Source: config/waybar/modules/modules-custom.jsonc"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/waybar/modules/modules-groups.jsonc "Source: config/waybar/modules/modules-groups.jsonc"
+    }
+    notifications = subsystem "Notification and sound integration" {
+      #upstream
+      description "Notification helper uses notify-send and paplay for named desktop events. Dunst and SwayNC files configure display, urgency, mute policy, history/control-center widgets and commands for network, Bluetooth, settings and power profiles."
+      technology "Desktop notifications, SwayNC/Dunst configuration"
+      metadata {
+        sourcePaths ["config/hypr/scripts/notification.sh", "config/dunst/dunstrc", "config/swaync/config.json", "config/swaync/style.css"]
+      }
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/notification.sh "Source: config/hypr/scripts/notification.sh"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/dunst/dunstrc "Source: config/dunst/dunstrc"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/swaync/config.json "Source: config/swaync/config.json"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/swaync/style.css "Source: config/swaync/style.css"
+    }
+    devices = subsystem "Audio, backlight, monitor and color-temperature adapters" {
+      #upstream
+      description "Volume helper uses pamixer for output/input adjustments and notifications. Brightness chooses brightnessctl for a BAT0-detected laptop or DDC/CI VCP 10 via ddcutil for a monitor. Monitor helper builds settings with xrandr and Gum. Nightlight stores and switches between 5000 K and the 6500 K default through Hyprsunset."
+      technology "pamixer, brightnessctl, ddcutil, xrandr, Hyprsunset"
+      metadata {
+        sourcePaths ["config/hypr/scripts/volumecontrol.sh", "config/hypr/scripts/brightness.sh", "config/hypr/scripts/monitor.sh", "config/hypr/scripts/nightlight.sh"]
+      }
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/volumecontrol.sh "Source: config/hypr/scripts/volumecontrol.sh"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/brightness.sh "Source: config/hypr/scripts/brightness.sh"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/monitor.sh "Source: config/hypr/scripts/monitor.sh"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/nightlight.sh "Source: config/hypr/scripts/nightlight.sh"
+    }
+    telemetry = subsystem "Status-producing helpers" {
+      #upstream
+      description "Small scripts supply desktop status and notifications; Waybar and startup own when these helpers execute."
+      technology "Bash process adapters"
+      metadata {
+        sourcePaths ["config/hypr/scripts/system.sh", "config/hypr/scripts/systemupdate.sh", "config/hypr/scripts/Weather.sh", "config/hypr/scripts/cava.sh", "config/hypr/scripts/uptime.sh"]
+      }
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/system.sh "Source: config/hypr/scripts/system.sh"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/systemupdate.sh "Source: config/hypr/scripts/systemupdate.sh"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/Weather.sh "Source: config/hypr/scripts/Weather.sh"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/cava.sh "Source: config/hypr/scripts/cava.sh"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/uptime.sh "Source: config/hypr/scripts/uptime.sh"
+      resources = subsystem "Memory threshold and session-duration recording" {
+        #upstream
+        description "Polls free -m every five seconds, warns once on crossing the 80% memory threshold and rearms after recovery. Uptime helper appends a timestamp and uptime to its cache history."
+        technology "free/uptime and local files"
+        metadata {
+          sourcePaths ["config/hypr/scripts/system.sh", "config/hypr/scripts/uptime.sh"]
+        }
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/system.sh "Source: config/hypr/scripts/system.sh"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/uptime.sh "Source: config/hypr/scripts/uptime.sh"
+      }
+      updates = subsystem "Package update status and execution" {
+        #upstream
+        description "Queries supported Arch/AUR, Fedora or openSUSE package managers, emits Waybar JSON, and launches the update helper in Kitty. The helper confirms through Gum, runs the selected package-manager upgrade, then the caller rechecks and refreshes status."
+        technology "pacman/AUR helpers, dnf or zypper"
+        metadata {
+          sourcePaths ["config/hypr/scripts/systemupdate.sh", "config/hypr/scripts/pkgupdate.sh"]
+        }
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/systemupdate.sh "Source: config/hypr/scripts/systemupdate.sh"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/pkgupdate.sh "Source: config/hypr/scripts/pkgupdate.sh"
+      }
+      weather = subsystem "Weather query and cache" {
+        #upstream
+        description "Derives a city from the system timezone, fetches wttr.in text when a cache file is empty or older than 1740 seconds, maps conditions to icons and emits Waybar JSON. Waybar schedules the custom weather module and checks network reachability."
+        technology "curl HTTP, shell parsing and cache"
+        metadata {
+          sourcePaths ["config/hypr/scripts/Weather.sh", "config/waybar/modules/modules-custom.jsonc"]
+        }
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/Weather.sh "Source: config/hypr/scripts/Weather.sh"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/waybar/modules/modules-custom.jsonc "Source: config/waybar/modules/modules-custom.jsonc"
+      }
+      audioViz = subsystem "Audio visualization stream" {
+        #upstream
+        description "Writes a temporary Cava configuration with twelve PulseAudio bars, starts Cava raw ASCII output and translates levels into Unicode bar glyphs for Waybar."
+        technology "Cava subprocess and text stream"
+        metadata {
+          sourcePaths ["config/hypr/scripts/cava.sh", "config/waybar/modules/modules-custom.jsonc"]
+        }
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/cava.sh "Source: config/hypr/scripts/cava.sh"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/waybar/modules/modules-custom.jsonc "Source: config/waybar/modules/modules-custom.jsonc"
+      }
+    }
+    launchers = subsystem "Application and configuration launchers" {
+      #upstream
+      description "Rofi drun launcher, browser discovery/selection, named web-app shortcuts and configuration-editor selection translate desktop actions into installed application commands."
+      technology "Rofi/Gum and command discovery"
+      metadata {
+        sourcePaths ["config/hypr/scripts/menu.sh", "config/hypr/scripts/default_browser.sh", "config/hypr/scripts/browser.sh", "config/hypr/scripts/apps.sh", "config/hypr/scripts/edit-dotfiles.sh"]
+      }
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/menu.sh "Source: config/hypr/scripts/menu.sh"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/default_browser.sh "Source: config/hypr/scripts/default_browser.sh"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/browser.sh "Source: config/hypr/scripts/browser.sh"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/apps.sh "Source: config/hypr/scripts/apps.sh"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/edit-dotfiles.sh "Source: config/hypr/scripts/edit-dotfiles.sh"
+    }
+    clipboard = subsystem "Clipboard history and emoji selection" {
+      #upstream
+      description "Startup installs text/image wl-paste watchers into cliphist; the selector decodes history into wl-copy, confirms history deletion or prints a count. The emoji script turns its embedded data catalog into a Rofi choice and copies the selected glyph."
+      technology "wl-clipboard, cliphist, Rofi"
+      metadata {
+        sourcePaths ["config/hypr/scripts/cliphist.sh", "config/hypr/scripts/rofi-emoji.sh", "config/hypr/confs/startup.conf"]
+      }
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/cliphist.sh "Source: config/hypr/scripts/cliphist.sh"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/rofi-emoji.sh "Source: config/hypr/scripts/rofi-emoji.sh"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/confs/startup.conf "Source: config/hypr/confs/startup.conf"
+    }
+    capture = subsystem "Screenshot and annotation workflow" {
+      #upstream
+      description "Rofi chooses timed fullscreen or region capture. grimblast writes a temporary PNG, Satty edits/saves it, the helper plays a capture sound, sends a notification, restarts SwayNC and cleans temporary content."
+      technology "grimblast, Satty, PNG files"
+      metadata {
+        sourcePaths ["config/hypr/scripts/screenshot.sh"]
+      }
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/screenshot.sh "Source: config/hypr/scripts/screenshot.sh"
+    }
+    shell = subsystem "Interactive shell and terminal configuration" {
+      #upstream
+      description "Fish imports aliases and helper functions, initializes Starship, zoxide and thefuck, and displays the selected Fastfetch preset in interactive shells. Kitty owns terminal display and theme include configuration."
+      technology "Fish, Bash, Starship TOML, Kitty configuration"
+      metadata {
+        sourcePaths ["config/fish/config.fish", "config/fish/conf.d/aliases.fish", "config/fish/functions/functions.fish", "config/kitty/kitty.conf"]
+      }
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/fish/config.fish "Source: config/fish/config.fish"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/fish/conf.d/aliases.fish "Source: config/fish/conf.d/aliases.fish"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/fish/functions/functions.fish "Source: config/fish/functions/functions.fish"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/kitty/kitty.conf "Source: config/kitty/kitty.conf"
+      utilities = subsystem "Shell operation and presentation helpers" {
+        #upstream
+        description "Fish functions wrap package query/install/remove/upgrade, resource display, filesystem/navigation, rsync, C++ compile/run and Yazi directory handoff. Bash selectors edit Starship and Fastfetch style/image choices. Fastfetch JSONC enumerates OS, desktop, hardware, audio and media display modules."
+        technology "Fish functions, Bash selectors and Fastfetch JSONC"
+        metadata {
+          sourcePaths ["config/fish/functions/functions.fish", "config/fish/functions/change_style.sh", "config/fish/functions/ffstyle.sh", "config/fish/functions/ffimg.sh", "config/fastfetch/presets/simple.jsonc"]
+        }
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/fish/functions/functions.fish "Source: config/fish/functions/functions.fish"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/fish/functions/change_style.sh "Source: config/fish/functions/change_style.sh"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/fish/functions/ffstyle.sh "Source: config/fish/functions/ffstyle.sh"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/fish/functions/ffimg.sh "Source: config/fish/functions/ffimg.sh"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/fastfetch/presets/simple.jsonc "Source: config/fastfetch/presets/simple.jsonc"
+      }
+    }
+    editor = subsystem "Neovim configuration and external plugin composition" {
+      #upstream
+      description "init.lua imports core options/keymaps and bootstraps lazy.nvim. Lazy imports plugin specifications and LSP specifications, using the checked-in lock file as plugin version state. All editor algorithms are delegated to external Neovim plugins and tools."
+      technology "Lua, Neovim and lazy.nvim"
+      metadata {
+        sourcePaths ["config/nvim/init.lua", "config/nvim/lua/shell-ninja/lazy.lua", "config/nvim/lazy-lock.json", "config/nvim/lua/shell-ninja/core/init.lua"]
+      }
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/nvim/init.lua "Source: config/nvim/init.lua"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/nvim/lua/shell-ninja/lazy.lua "Source: config/nvim/lua/shell-ninja/lazy.lua"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/nvim/lazy-lock.json "Source: config/nvim/lazy-lock.json"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/nvim/lua/shell-ninja/core/init.lua "Source: config/nvim/lua/shell-ninja/core/init.lua"
+      language = subsystem "Language servers, completion and code transformations" {
+        #upstream
+        description "Mason provisions selected servers and formatting/linting tools; LSP handlers attach navigation/actions and completion capabilities, including Svelte write notifications and Lua globals. nvim-cmp wires LSP, snippets, buffer and path sources. Conform formats on save with a one-second timeout and LSP fallback; nvim-lint runs on buffer entry/write/insert leave. Autopairs hooks completion confirmation."
+        technology "Lua LSP/plugin adapters"
+        metadata {
+          sourcePaths ["config/nvim/lua/shell-ninja/plugins/lsp/mason.lua", "config/nvim/lua/shell-ninja/plugins/lsp/lspconfig.lua", "config/nvim/lua/shell-ninja/plugins/nvim-cmp.lua", "config/nvim/lua/shell-ninja/plugins/formatting.lua", "config/nvim/lua/shell-ninja/plugins/linting.lua", "config/nvim/lua/shell-ninja/plugins/autopairs.lua"]
+        }
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/nvim/lua/shell-ninja/plugins/lsp/mason.lua "Source: config/nvim/lua/shell-ninja/plugins/lsp/mason.lua"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/nvim/lua/shell-ninja/plugins/lsp/lspconfig.lua "Source: config/nvim/lua/shell-ninja/plugins/lsp/lspconfig.lua"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/nvim/lua/shell-ninja/plugins/nvim-cmp.lua "Source: config/nvim/lua/shell-ninja/plugins/nvim-cmp.lua"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/nvim/lua/shell-ninja/plugins/formatting.lua "Source: config/nvim/lua/shell-ninja/plugins/formatting.lua"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/nvim/lua/shell-ninja/plugins/linting.lua "Source: config/nvim/lua/shell-ninja/plugins/linting.lua"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/nvim/lua/shell-ninja/plugins/autopairs.lua "Source: config/nvim/lua/shell-ninja/plugins/autopairs.lua"
+      }
+      navigation = subsystem "Search, syntax, file tree and diagnostics views" {
+        #upstream
+        description "Telescope configures file/recent/text/TODO searches, fzf and Trouble quickfix integration. Treesitter installs parsers and enables highlighting/indentation/text objects. Nvim-tree replaces netrw; Trouble and TODO plugins expose diagnostic and comment navigation."
+        technology "Lua plugin configuration"
+        metadata {
+          sourcePaths ["config/nvim/lua/shell-ninja/plugins/telescope.lua", "config/nvim/lua/shell-ninja/plugins/treesitter.lua", "config/nvim/lua/shell-ninja/plugins/nvim-treesitter-text-objects.lua", "config/nvim/lua/shell-ninja/plugins/nvim-tree.lua", "config/nvim/lua/shell-ninja/plugins/trouble.lua", "config/nvim/lua/shell-ninja/plugins/todo-comments.lua"]
+        }
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/nvim/lua/shell-ninja/plugins/telescope.lua "Source: config/nvim/lua/shell-ninja/plugins/telescope.lua"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/nvim/lua/shell-ninja/plugins/treesitter.lua "Source: config/nvim/lua/shell-ninja/plugins/treesitter.lua"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/nvim/lua/shell-ninja/plugins/nvim-treesitter-text-objects.lua "Source: config/nvim/lua/shell-ninja/plugins/nvim-treesitter-text-objects.lua"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/nvim/lua/shell-ninja/plugins/nvim-tree.lua "Source: config/nvim/lua/shell-ninja/plugins/nvim-tree.lua"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/nvim/lua/shell-ninja/plugins/trouble.lua "Source: config/nvim/lua/shell-ninja/plugins/trouble.lua"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/nvim/lua/shell-ninja/plugins/todo-comments.lua "Source: config/nvim/lua/shell-ninja/plugins/todo-comments.lua"
+      }
+      workspace = subsystem "Editing ergonomics, Git, terminal and session UI" {
+        #upstream
+        description "Configures core keys/options, startup dashboard, buffer/status lines, colors, comments, surround/substitute, indentation, key hints and maximized windows. Gitsigns/Lazygit integrate Git. Toggleterm opens floating terminals; auto-session exposes save/restore commands with automatic restore disabled."
+        technology "Lua plugin configuration"
+        metadata {
+          sourcePaths ["config/nvim/lua/shell-ninja/core/options.lua", "config/nvim/lua/shell-ninja/core/keymaps.lua", "config/nvim/lua/shell-ninja/plugins/gitsigns.lua", "config/nvim/lua/shell-ninja/plugins/lazygit.lua", "config/nvim/lua/shell-ninja/plugins/toggleterminal.lua", "config/nvim/lua/shell-ninja/plugins/auto-session.lua", "config/nvim/lua/shell-ninja/plugins/alpha.lua"]
+        }
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/nvim/lua/shell-ninja/core/options.lua "Source: config/nvim/lua/shell-ninja/core/options.lua"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/nvim/lua/shell-ninja/core/keymaps.lua "Source: config/nvim/lua/shell-ninja/core/keymaps.lua"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/nvim/lua/shell-ninja/plugins/gitsigns.lua "Source: config/nvim/lua/shell-ninja/plugins/gitsigns.lua"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/nvim/lua/shell-ninja/plugins/lazygit.lua "Source: config/nvim/lua/shell-ninja/plugins/lazygit.lua"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/nvim/lua/shell-ninja/plugins/toggleterminal.lua "Source: config/nvim/lua/shell-ninja/plugins/toggleterminal.lua"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/nvim/lua/shell-ninja/plugins/auto-session.lua "Source: config/nvim/lua/shell-ninja/plugins/auto-session.lua"
+        link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/nvim/lua/shell-ninja/plugins/alpha.lua "Source: config/nvim/lua/shell-ninja/plugins/alpha.lua"
+      }
+    }
+    files = subsystem "File manager and toolkit integration" {
+      #upstream
+      description "Yazi configuration declares sorting, layout, openers, preview workers and plugin dispatch, with keymap and icon/theme tables. Dolphin/Thunar configuration, GTK bookmarks and the applications menu select external desktop behavior; Qt/GTK/Kvantum configuration supplies toolkit presentation."
+      technology "TOML, INI and XML"
+      metadata {
+        sourcePaths ["config/yazi/yazi.toml", "config/yazi/keymap.toml", "config/dolphinrc", "extras/dolphinstaterc", "config/xfce4/xfconf/xfce-perchannel-xml/thunar.xml", "config/menus/applications.menu"]
+      }
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/yazi/yazi.toml "Source: config/yazi/yazi.toml"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/yazi/keymap.toml "Source: config/yazi/keymap.toml"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/dolphinrc "Source: config/dolphinrc"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/extras/dolphinstaterc "Source: extras/dolphinstaterc"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/xfce4/xfconf/xfce-perchannel-xml/thunar.xml "Source: config/xfce4/xfconf/xfce-perchannel-xml/thunar.xml"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/menus/applications.menu "Source: config/menus/applications.menu"
+    }
+    state = datastore "Installed configuration, choices and transient caches" {
+      #upstream
+      description "Files under the user configuration tree hold copied configurations and selected-theme/layout links. Hypr cache files hold theme/browser/wallpaper/temperature and image derivatives; weather and package helpers use additional caches and temporary files. Backups remain separate deployment state. No repository database server or centralized state machine is implemented."
+      technology "Filesystem and symlinks"
+      metadata {
+        sourcePaths ["hyprconf-v2.sh", "config/hypr/scripts/theme_select.sh", "config/hypr/scripts/default_browser.sh", "config/hypr/scripts/wallcache.sh", "config/hypr/scripts/Weather.sh"]
+      }
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/hyprconf-v2.sh "Source: hyprconf-v2.sh"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/theme_select.sh "Source: config/hypr/scripts/theme_select.sh"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/default_browser.sh "Source: config/hypr/scripts/default_browser.sh"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/wallcache.sh "Source: config/hypr/scripts/wallcache.sh"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/Weather.sh "Source: config/hypr/scripts/Weather.sh"
+    }
+    checks = subsystem "Repository QC recipe delegation" {
+      #owned
+      #build
+      description "The two private Just recipes delegate commit and push checks to ai-review-ci/docs-and-configs. No application build, test suite or CI workflow is tracked in this repository."
+      technology "Just"
+      metadata {
+        sourcePaths ["justfile"]
+      }
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/justfile "Source: justfile"
+    }
+    workflow = subsystem "Installed Spec Kit development workflow" {
+      #upstream
+      #build
+      description "Installed command prompts, shell/Python prerequisite and feature setup scripts, templates, integration state, and workflow gates support repository development. These are inherited developer tools; they are not application execution modules."
+      technology "Bash, Python, YAML and agent instructions"
+      metadata {
+        sourcePaths [".specify/scripts/bash/common.sh", ".specify/workflows/speckit/workflow.yml", ".specify/integration.json"]
+      }
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/.specify/scripts/bash/common.sh "Source: .specify/scripts/bash/common.sh"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/.specify/workflows/speckit/workflow.yml "Source: .specify/workflows/speckit/workflow.yml"
+      link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/.specify/integration.json "Source: .specify/integration.json"
+    }
+  }
+  desktop = externalProcess "Installed desktop processes" {
+    #external
+    description "Hyprland and hyprctl, Pyprland, Waybar, Rofi, Hypridle/Hyprlock, notification daemons, swww, capture tools and application programs execute the configured desktop behavior."
+    technology "Wayland desktop applications"
+  }
+  system = externalProcess "System services and device/package tools" {
+    #external
+    description "logind/systemd, polkit agents, PAM, SDDM, package managers, brightness/audio/display utilities, ImageMagick and filesystem tools own privileged actions, device state, authentication and installed software."
+    technology "Linux user/system commands"
+  }
+  editorTools = externalProcess "Neovim plugins and language tools" {
+    #external
+    description "lazy.nvim, Mason, LSP servers, completion/formatting/linting/search/syntax/Git plugins and Neovim provide functionality configured by the checked-in Lua files."
+    technology "Neovim runtime and subprocesses"
+  }
+  weather = externalService "wttr.in" {
+    #external
+    description "External weather HTTP endpoint returns text consumed by Weather.sh."
+    technology "HTTPS"
+  }
+  upstream = externalService "shell-ninja/hyprconf-v2" {
+    #external
+    description "External upstream repository is cloned by the desktop update helper; its current branch controls the downloaded installer."
+    technology "GitHub Git repository"
+  }
+  qc = externalProcess "ai-review-ci" {
+    #external
+    description "External docs-and-configs Just profile implements the delegated checks."
+    technology "Just"
+  }
+
+  project.install .writes project.state "Deploys and backs up configuration" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["Backup, copy and link commands populate ~/.config and its backup directory."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/hyprconf-v2.sh "Evidence: hyprconf-v2.sh"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/uninstall.sh "Evidence: config/hypr/scripts/uninstall.sh"
+  }
+
+  project.install .delegates upstream "Clones upstream installer" {
+    technology "Git clone and shell execution"
+    metadata {
+      evidence ["git clone --depth 1 https://github.com/shell-ninja/hyprconf-v2 then invokes its hyprconf-v2.sh."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/hyprconf-v2.sh "Evidence: config/hypr/scripts/hyprconf-v2.sh"
+  }
+
+  project.install .spawns system "Installs helpers and fonts" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["Package-manager branches install gum/parallel; font copy and fc-cache provision terminal/desktop fonts."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/hyprconf-v2.sh "Evidence: hyprconf-v2.sh"
+  }
+
+  project.session .configures desktop "Configures the compositor" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["hyprland.conf source directives load the active fragments; the desktop descriptor executes Hyprland."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/hyprland.conf "Evidence: config/hypr/hyprland.conf"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/extras/hyprland.desktop "Evidence: extras/hyprland.desktop"
+  }
+
+  project.session.startup .calls project.appearance.wallpaper "Restores or chooses wallpaper" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["startup.sh checks current_wallpaper, otherwise calls Wallpaper.sh, and calls wallcache.sh."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/startup.sh "Evidence: config/hypr/scripts/startup.sh"
+  }
+
+  project.session.startup .spawns project.telemetry.resources "Starts memory monitoring" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["startup.sh starts system.sh in the background."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/startup.sh "Evidence: config/hypr/scripts/startup.sh"
+  }
+
+  project.session.startup .calls project.launchers "Establishes browser selection" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["startup.sh invokes default_browser.sh."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/startup.sh "Evidence: config/hypr/scripts/startup.sh"
+  }
+
+  project.session.startup .calls project.notifications "Announces session startup" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["startup.sh invokes notification.sh for startup feedback."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/startup.sh "Evidence: config/hypr/scripts/startup.sh"
+  }
+
+  project.session.startup .spawns project.security "Launches session security tools" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["startup.conf starts hypridle and the polkit.sh helper."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/confs/startup.conf "Evidence: config/hypr/confs/startup.conf"
+  }
+
+  project.session.startup .spawns project.clipboard "Starts history ingestion" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["wl-paste text and image watchers invoke cliphist store."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/confs/startup.conf "Evidence: config/hypr/confs/startup.conf"
+  }
+
+  project.session.startup .spawns project.bar "Starts the configured bar" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["startup.conf exec-once starts waybar; Refresh.sh restarts it."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/confs/startup.conf "Evidence: config/hypr/confs/startup.conf"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/Refresh.sh "Evidence: config/hypr/scripts/Refresh.sh"
+  }
+
+  project.session.keys .calls project.appearance.themes "Dispatches desktop action" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["Key binding launches theme_select.sh."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/confs/keybinds.conf "Evidence: config/hypr/confs/keybinds.conf"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/theme_select.sh "Evidence: config/hypr/scripts/theme_select.sh"
+  }
+
+  project.session.keys .calls project.appearance.wallpaper "Dispatches desktop action" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["Key binding launches WallpaperSelect.sh."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/confs/keybinds.conf "Evidence: config/hypr/confs/keybinds.conf"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/WallpaperSelect.sh "Evidence: config/hypr/scripts/WallpaperSelect.sh"
+  }
+
+  project.session.keys .calls project.bar "Dispatches desktop action" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["Key bindings call waybar-layout.sh and waybar-reload.sh."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/confs/keybinds.conf "Evidence: config/hypr/confs/keybinds.conf"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/waybar-layout.sh "Evidence: config/hypr/scripts/waybar-layout.sh"
+  }
+
+  project.session.keys .calls project.capture "Dispatches desktop action" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["Key binding invokes screenshot.sh."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/confs/keybinds.conf "Evidence: config/hypr/confs/keybinds.conf"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/screenshot.sh "Evidence: config/hypr/scripts/screenshot.sh"
+  }
+
+  project.session.keys .calls project.clipboard "Dispatches desktop action" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["Key bindings invoke cliphist.sh and rofi-emoji.sh."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/confs/keybinds.conf "Evidence: config/hypr/confs/keybinds.conf"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/cliphist.sh "Evidence: config/hypr/scripts/cliphist.sh"
+  }
+
+  project.session.keys .calls project.devices "Dispatches desktop action" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["Media/brightness/nightlight key bindings invoke the device scripts."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/confs/keybinds.conf "Evidence: config/hypr/confs/keybinds.conf"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/volumecontrol.sh "Evidence: config/hypr/scripts/volumecontrol.sh"
+  }
+
+  project.session.keys .calls project.security "Dispatches desktop action" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["Key bindings invoke power/lock commands and powermenu.sh."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/confs/keybinds.conf "Evidence: config/hypr/confs/keybinds.conf"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/powermenu.sh "Evidence: config/hypr/scripts/powermenu.sh"
+  }
+
+  project.session.keys .calls project.launchers "Dispatches desktop action" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["Key bindings launch the menu, browser and web-app wrappers."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/confs/keybinds.conf "Evidence: config/hypr/confs/keybinds.conf"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/menu.sh "Evidence: config/hypr/scripts/menu.sh"
+  }
+
+  project.security .delegates system "Delegates locking, authentication and power" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["Hypridle uses loginctl/systemctl; polkit.sh execs an installed agent; power scripts call systemctl/hyprctl or an installed locker."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/hypridle.conf "Evidence: config/hypr/hypridle.conf"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/polkit.sh "Evidence: config/hypr/scripts/polkit.sh"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/power.sh "Evidence: config/hypr/scripts/power.sh"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/powermenu.sh "Evidence: config/hypr/scripts/powermenu.sh"
+  }
+
+  project.security .writes project.state "Selects a lock layout" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["hyprlock.sh replaces hyprlock.conf with a link to the selected tracked layout."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/hyprlock.sh "Evidence: config/hypr/scripts/hyprlock.sh"
+  }
+
+  project.greeter .writes system "Updates system greeter files" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["sddm_theme.sh and sddm_avatar.sh use sudo to back up and edit/copy SDDM files."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/sddm_theme.sh "Evidence: config/hypr/scripts/sddm_theme.sh"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/sddm_avatar.sh "Evidence: config/hypr/scripts/sddm_avatar.sh"
+  }
+
+  project.appearance.themes .calls project.appearance.wallpaper "Chooses a wallpaper for the theme" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["theme_select.sh writes .theme then calls Wallpaper.sh."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/theme_select.sh "Evidence: config/hypr/scripts/theme_select.sh"
+  }
+
+  project.appearance.themes .writes project.state "Persists choices and links" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["theme_select.sh creates palette/decoration/Waybar/Kitty links and rewrites selected application settings."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/theme_select.sh "Evidence: config/hypr/scripts/theme_select.sh"
+  }
+
+  project.appearance.themes .calls project.session.startup "Refreshes affected processes" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["theme_select.sh invokes Refresh.sh after applying configuration."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/theme_select.sh "Evidence: config/hypr/scripts/theme_select.sh"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/Refresh.sh "Evidence: config/hypr/scripts/Refresh.sh"
+  }
+
+  project.appearance.wallpaper .writes project.state "Maintains image selection and derivatives" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["Wallpaper.sh and normal WallpaperSelect.sh paths write .wallpaper/current_wallpaper; wallcache.sh writes image variants."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/Wallpaper.sh "Evidence: config/hypr/scripts/Wallpaper.sh"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/WallpaperSelect.sh "Evidence: config/hypr/scripts/WallpaperSelect.sh"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/wallcache.sh "Evidence: config/hypr/scripts/wallcache.sh"
+  }
+
+  project.appearance.wallpaper .spawns desktop "Sets the wallpaper" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["Wallpaper.sh invokes swww img; selection sends the chosen image to swww."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/Wallpaper.sh "Evidence: config/hypr/scripts/Wallpaper.sh"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/WallpaperSelect.sh "Evidence: config/hypr/scripts/WallpaperSelect.sh"
+  }
+
+  project.bar .writes project.state "Selects layout and style links" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["apply_config replaces Waybar config/style.css links and edits related Rofi positioning."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/waybar-layout.sh "Evidence: config/hypr/scripts/waybar-layout.sh"
+  }
+
+  project.bar .calls project.telemetry.updates "Binds status and user actions" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["custom/updater exec invokes systemupdate.sh --check and its click handler requests --update."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/waybar/modules/modules-custom.jsonc "Evidence: config/waybar/modules/modules-custom.jsonc"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/waybar/modules/modules-main.jsonc "Evidence: config/waybar/modules/modules-main.jsonc"
+  }
+
+  project.bar .calls project.telemetry.weather "Binds status and user actions" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["custom/weather exec invokes Weather.sh with interval 3600."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/waybar/modules/modules-custom.jsonc "Evidence: config/waybar/modules/modules-custom.jsonc"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/waybar/modules/modules-main.jsonc "Evidence: config/waybar/modules/modules-main.jsonc"
+  }
+
+  project.bar .calls project.telemetry.audioViz "Binds status and user actions" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["custom/cava exec invokes cava.sh."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/waybar/modules/modules-custom.jsonc "Evidence: config/waybar/modules/modules-custom.jsonc"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/waybar/modules/modules-main.jsonc "Evidence: config/waybar/modules/modules-main.jsonc"
+  }
+
+  project.bar .calls project.clipboard "Binds status and user actions" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["Clipboard module uses cliphist.sh count/select/wipe."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/waybar/modules/modules-custom.jsonc "Evidence: config/waybar/modules/modules-custom.jsonc"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/waybar/modules/modules-main.jsonc "Evidence: config/waybar/modules/modules-main.jsonc"
+  }
+
+  project.bar .calls project.devices "Binds status and user actions" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["Audio/backlight handlers invoke volumecontrol.sh and brightness.sh; nightlight module invokes nightlight.sh."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/waybar/modules/modules-custom.jsonc "Evidence: config/waybar/modules/modules-custom.jsonc"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/waybar/modules/modules-main.jsonc "Evidence: config/waybar/modules/modules-main.jsonc"
+  }
+
+  project.bar .calls project.security "Binds status and user actions" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["Power button actions invoke power.sh; idle_inhibitor is a native Waybar module."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/waybar/modules/modules-custom.jsonc "Evidence: config/waybar/modules/modules-custom.jsonc"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/waybar/modules/modules-main.jsonc "Evidence: config/waybar/modules/modules-main.jsonc"
+  }
+
+  project.bar .calls project.launchers "Binds status and user actions" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["custom launcher click invokes menu.sh."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/waybar/modules/modules-custom.jsonc "Evidence: config/waybar/modules/modules-custom.jsonc"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/waybar/modules/modules-main.jsonc "Evidence: config/waybar/modules/modules-main.jsonc"
+  }
+
+  project.bar .calls project.notifications "Binds status and user actions" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["Notification module subscribes using swaync-client -swb and toggles its center/DND."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/waybar/modules/modules-custom.jsonc "Evidence: config/waybar/modules/modules-custom.jsonc"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/waybar/modules/modules-main.jsonc "Evidence: config/waybar/modules/modules-main.jsonc"
+  }
+
+  project.telemetry.weather .reads weather "Fetches weather text" {
+    technology "HTTPS text response"
+    metadata {
+      evidence ["curl -s https://en.wttr.in/$city... is executed when cache is absent/stale."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/Weather.sh "Evidence: config/hypr/scripts/Weather.sh"
+  }
+
+  project.telemetry.updates .delegates system "Queries and upgrades packages" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["Manager detection chooses Arch/AUR, dnf or zypper; update path invokes pkgupdate.sh."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/systemupdate.sh "Evidence: config/hypr/scripts/systemupdate.sh"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/pkgupdate.sh "Evidence: config/hypr/scripts/pkgupdate.sh"
+  }
+
+  project.telemetry.resources .spawns desktop "Sends threshold notification" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["system.sh invokes notify-send with critical urgency on the memory threshold branch."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/system.sh "Evidence: config/hypr/scripts/system.sh"
+  }
+
+  project.devices .delegates system "Controls audio and displays" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["volumecontrol.sh invokes pamixer; brightness.sh selects brightnessctl/ddcutil; monitor.sh invokes xrandr."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/volumecontrol.sh "Evidence: config/hypr/scripts/volumecontrol.sh"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/brightness.sh "Evidence: config/hypr/scripts/brightness.sh"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/monitor.sh "Evidence: config/hypr/scripts/monitor.sh"
+  }
+
+  project.launchers .writes project.state "Stores preferred browser" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["default_browser.sh and browser.sh maintain the .browser cache."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/default_browser.sh "Evidence: config/hypr/scripts/default_browser.sh"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/browser.sh "Evidence: config/hypr/scripts/browser.sh"
+  }
+
+  project.capture .delegates desktop "Captures and annotates an image" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["screenshot.sh invokes grimblast then satty, with output file and cleanup handling."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/screenshot.sh "Evidence: config/hypr/scripts/screenshot.sh"
+  }
+
+  project.clipboard .delegates desktop "Uses clipboard and history programs" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["cliphist list/decode/wipe and wl-copy implement selection; Rofi renders choices."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/cliphist.sh "Evidence: config/hypr/scripts/cliphist.sh"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/hypr/scripts/rofi-emoji.sh "Evidence: config/hypr/scripts/rofi-emoji.sh"
+  }
+
+  project.shell.utilities .calls project.files "Hands off file selection and cwd" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["The y function runs yazi --cwd-file and changes the Fish directory to its recorded result."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/fish/functions/functions.fish "Evidence: config/fish/functions/functions.fish"
+  }
+
+  project.editor .delegates editorTools "Bootstraps external plugin runtime" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["lazy.lua clones folke/lazy.nvim when absent and imports plugin specs; lock file records selected revisions."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/nvim/lua/shell-ninja/lazy.lua "Evidence: config/nvim/lua/shell-ninja/lazy.lua"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/nvim/lazy-lock.json "Evidence: config/nvim/lazy-lock.json"
+  }
+
+  project.editor.language .configures editorTools "Configures language operations" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["Mason ensure_installed, LSP setup_handlers, cmp.setup, conform.setup and lint autocommands configure external tools."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/nvim/lua/shell-ninja/plugins/lsp/mason.lua "Evidence: config/nvim/lua/shell-ninja/plugins/lsp/mason.lua"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/nvim/lua/shell-ninja/plugins/lsp/lspconfig.lua "Evidence: config/nvim/lua/shell-ninja/plugins/lsp/lspconfig.lua"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/nvim/lua/shell-ninja/plugins/nvim-cmp.lua "Evidence: config/nvim/lua/shell-ninja/plugins/nvim-cmp.lua"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/nvim/lua/shell-ninja/plugins/formatting.lua "Evidence: config/nvim/lua/shell-ninja/plugins/formatting.lua"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/nvim/lua/shell-ninja/plugins/linting.lua "Evidence: config/nvim/lua/shell-ninja/plugins/linting.lua"
+  }
+
+  project.editor.navigation .configures editorTools "Configures search and syntax operations" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["Telescope loads fzf and Trouble actions; Treesitter and Nvim-tree setup configure external plugins."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/nvim/lua/shell-ninja/plugins/telescope.lua "Evidence: config/nvim/lua/shell-ninja/plugins/telescope.lua"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/nvim/lua/shell-ninja/plugins/treesitter.lua "Evidence: config/nvim/lua/shell-ninja/plugins/treesitter.lua"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/nvim/lua/shell-ninja/plugins/nvim-tree.lua "Evidence: config/nvim/lua/shell-ninja/plugins/nvim-tree.lua"
+  }
+
+  project.editor.workspace .configures editorTools "Configures editor workspace state and UI" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["Auto-session exposes save/restore; Toggleterm opens a floating terminal; remaining plugin specs configure UI and Git."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/nvim/lua/shell-ninja/plugins/auto-session.lua "Evidence: config/nvim/lua/shell-ninja/plugins/auto-session.lua"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/nvim/lua/shell-ninja/plugins/toggleterminal.lua "Evidence: config/nvim/lua/shell-ninja/plugins/toggleterminal.lua"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/nvim/lua/shell-ninja/plugins/gitsigns.lua "Evidence: config/nvim/lua/shell-ninja/plugins/gitsigns.lua"
+  }
+
+  project.files .configures desktop "Configures file manager behavior" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["Yazi open rules select opener commands and built-in plugin handlers; Thunar/Dolphin files configure installed managers."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/yazi/yazi.toml "Evidence: config/yazi/yazi.toml"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/dolphinrc "Evidence: config/dolphinrc"
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/config/xfce4/xfconf/xfce-perchannel-xml/thunar.xml "Evidence: config/xfce4/xfconf/xfce-perchannel-xml/thunar.xml"
+  }
+
+  project.checks .delegates qc "Delegates commit/push checks" {
+    technology "Shell command or application configuration"
+    metadata {
+      evidence ["Just recipes invoke ~/ai-review-ci/justfiles/docs-and-configs.just."]
+    }
+    link https://github.com/dzackgarza/hyprconf-v2-dzg/blob/03f8c1626b0bbf39b6bd548a17c7d88be266ff93/justfile "Evidence: justfile"
+  }
+}
+
+views {
+  view index {
+    title "Repository and external desktop boundaries"
+    include project, desktop, system, editorTools, weather, upstream, qc
+    autoLayout TopBottom
+  }
+  view subsystems {
+    title "Desktop configuration responsibilities"
+    include project.install, project.session, project.security, project.greeter, project.appearance, project.bar, project.notifications, project.devices, project.telemetry, project.launchers, project.clipboard, project.capture, project.shell, project.editor, project.files, project.state, project.checks, project.workflow
+    autoLayout TopBottom
+  }
+  view session {
+    title "Session startup, focus and delegated security"
+    include project.session.focus, project.session.keys, project.session.startup, project.security, project.bar, project.notifications, project.clipboard, project.telemetry.resources, project.launchers, system
+    autoLayout TopBottom
+  }
+  view appearance {
+    title "Theme, wallpaper and layout state"
+    include project.appearance.themes, project.appearance.wallpaper, project.appearance.launcherStyle, project.bar, project.session.startup, project.state, desktop
+    autoLayout TopBottom
+  }
+  view status {
+    title "Status helpers and desktop commands"
+    include project.bar, project.telemetry.resources, project.telemetry.updates, project.telemetry.weather, project.telemetry.audioViz, project.devices, project.notifications, weather, system
+    autoLayout TopBottom
+  }
+  view editor {
+    title "Configured editor and shell integrations"
+    include project.editor.language, project.editor.navigation, project.editor.workspace, project.shell, project.shell.utilities, project.files, editorTools, desktop
+    autoLayout TopBottom
+  }
+}

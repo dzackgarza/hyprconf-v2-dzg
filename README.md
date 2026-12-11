@@ -1,5 +1,7 @@
 <a id="top"></a>
 
+[Architecture map](ARCHITECTURE.md) — implemented subsystems, source references, diagrams and machine-readable model.
+
 <h1 align="center">Minimal Hyprland Configuration Version 2</h1>
 <h3 align="center">By</h3>
 <h2 align="center">Shell Ninja</h2>
